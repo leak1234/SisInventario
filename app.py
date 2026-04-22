@@ -54,5 +54,14 @@ def editar(id):
     conn.close()
     return render_template('editar.html', producto=producto)
 
+# --- RUTA 4: ELIMINAR ---
+@app.route('/eliminar/<int:id>', methods=('POST',))
+def eliminar(id):
+    conn = get_db_connection()
+    conn.execute('DELETE FROM productos WHERE id = ?', (id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
 if __name__ == '__main__':
     app.run(debug=True)
