@@ -33,5 +33,26 @@ def registrar():
         return redirect(url_for('index'))
     return render_template('registrar.html')
 
+# --- RUTA 3: EDITAR ---
+@app.route('/editar/<int:id>', methods=('GET', 'POST'))
+def editar(id):
+    conn = get_db_connection()
+    producto = conn.execute('SELECT * FROM productos WHERE id = ?', (id,)).fetchone()
+
+    if request.method == 'POST':
+        nombre = request.form['nombre']
+        categoria = request.form['categoria']
+        precio = request.form['precio']
+        stock = request.form['stock']
+
+        conn.execute('UPDATE productos SET nombre = ?, categoria = ?, precio = ?, stock = ? WHERE id = ?',
+                     (nombre, categoria, precio, stock, id))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('index'))
+    
+    conn.close()
+    return render_template('editar.html', producto=producto)
+
 if __name__ == '__main__':
     app.run(debug=True)
