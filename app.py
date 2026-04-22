@@ -16,5 +16,22 @@ def index():
     conn.close()
     return render_template('index.html', productos=productos)
 
+# --- RUTA 2: REGISTRAR ---
+@app.route('/registrar', methods=('GET', 'POST'))
+def registrar():
+    if request.method == 'POST':
+        nombre = request.form['nombre']
+        categoria = request.form['categoria']
+        precio = request.form['precio']
+        stock = request.form['stock']
+
+        conn = get_db_connection()
+        conn.execute('INSERT INTO productos (nombre, categoria, precio, stock) VALUES (?, ?, ?, ?)',
+                     (nombre, categoria, precio, stock))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('index'))
+    return render_template('registrar.html')
+
 if __name__ == '__main__':
     app.run(debug=True)
