@@ -7,11 +7,11 @@
     <a href="{{ url_for('registrar') }}" class="btn btn-success">Añadir Producto</a>
 </div>
 
-<table class="table table-striped table-bordered shadow-sm bg-white">
+<table class="table table-striped table-hover table-bordered shadow-sm rounded-modern overflow-hidden">
     <thead class="table-dark">
         <tr>
             <th>Nº</th>
-            <th>ID</th>
+            <th>ID Base</th>
             <th>Nombre</th>
             <th>Categoría</th>
             <th>Precio ($)</th>
@@ -20,12 +20,9 @@
         </tr>
     </thead>
     <tbody>
-        {% set contador = namespace(numero=1) %}
-
         {% for prod in productos %}
         <tr>
-            <td>{{ contador.numero }}</td>
-
+            <td>{{ loop.index }}</td>
             <td>{{ prod['id'] }}</td>
             <td>{{ prod['nombre'] }}</td>
             <td>{{ prod['categoria'] }}</td>
@@ -33,16 +30,12 @@
             <td>{{ prod['stock'] }}</td>
             <td>
                 <a href="{{ url_for('editar', id=prod['id']) }}" class="btn btn-primary btn-sm">Editar</a>
-
                 <form action="{{ url_for('eliminar', id=prod['id']) }}" method="POST" style="display:inline;">
                     <button type="submit" class="btn btn-danger btn-sm"
                         onclick="return confirm('¿Seguro que deseas eliminar este producto?');">Eliminar</button>
                 </form>
             </td>
         </tr>
-
-        {% set contador.numero = contador.numero + 1 %}
-
         {% endfor %}
     </tbody>
 </table>
